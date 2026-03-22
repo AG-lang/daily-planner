@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background-color: #f8fafc;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 1; }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translate(-50%, 20px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+@keyframes taskComplete {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.04); }
+  60% { transform: scale(0.98); }
+  100% { transform: scale(1); }
+}
+@keyframes checkPop {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+@keyframes numberTick {
+  0% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(-8px); opacity: 0; }
+  51% { transform: translateY(8px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes dragFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-2px) rotate(1deg); }
+}
+@keyframes dropLand {
+  0% { transform: scale(1.05); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-slide-in { animation: slideIn 0.3s ease-out; }
+.animate-fade-in { animation: fadeIn 0.2s ease-out; }
+.animate-scale-in { animation: scaleIn 0.2s ease-out; }
+.animate-pulse-ring { animation: pulse-ring 1.5s ease-out infinite; }
+.animate-slide-up { animation: slideUp 0.3s ease-out; }
+.animate-task-complete { animation: taskComplete 0.4s ease-out; }
+.animate-check-pop { animation: checkPop 0.3s ease-out; }
+.animate-number-tick { animation: numberTick 0.3s ease-out; }
+.animate-drag-float { animation: dragFloat 1s ease-in-out infinite; }
+.animate-drop-land { animation: dropLand 0.25s ease-out; }
+
+.drop-zone-active {
+  @apply ring-2 ring-violet-400 ring-offset-2 bg-violet-50/50;
+  transition: all 0.15s ease-out;
+}
+
+.drag-ghost {
+  @apply shadow-lg ring-2 ring-violet-400 rotate-2 scale-105;
+  transition: transform 0.1s ease-out;
+}
+
+.resize-handle {
+  cursor: ns-resize;
+  @apply absolute bottom-0 left-0 right-0 h-2 hover:bg-violet-200/50 rounded-b-lg transition-colors;
+}
+.resize-handle::after {
+  content: '';
+  @apply absolute bottom-0.5 left-1/2 -translate-x-1/2 w-8 h-0.5 bg-slate-300 rounded-full;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(139,92,246,0.08) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Zen mode */
+@keyframes zenFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes zenPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+@keyframes fireGlow {
+  0%, 100% { text-shadow: 0 0 4px rgba(239,68,68,0.3); }
+  50% { text-shadow: 0 0 12px rgba(239,68,68,0.6); }
+}
+@keyframes scoreReveal {
+  from { stroke-dashoffset: 283; }
+}
+@keyframes stickyBounce {
+  0% { transform: scale(0.8) rotate(0deg); opacity: 0; }
+  50% { transform: scale(1.05) rotate(1deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.animate-zen-fade-in { animation: zenFadeIn 0.5s ease-out; }
+.animate-zen-pulse { animation: zenPulse 3s ease-in-out infinite; }
+.animate-fire-glow { animation: fireGlow 2s ease-in-out infinite; }
+.animate-score-reveal { animation: scoreReveal 1s ease-out forwards; }
+.animate-sticky-bounce { animation: stickyBounce 0.3s ease-out; }
+
+/* Heatmap cell hover */
+.heatmap-cell {
+  transition: all 0.15s ease;
+}
+.heatmap-cell:hover {
+  transform: scale(1.5);
+  z-index: 10;
+  outline: 2px solid rgba(139,92,246,0.5);
+  outline-offset: 1px;
+}
+
+/* Command palette */
+.cmd-item {
+  @apply flex items-center gap-3 px-4 py-2.5 cursor-pointer transition-colors;
+}
+.cmd-item:hover, .cmd-item-active {
+  @apply bg-violet-50 text-violet-700;
+}
+
+/* Matrix cell */
+.matrix-cell {
+  @apply rounded-lg border border-slate-200 p-2 min-h-[80px] transition-all;
+}
+.matrix-cell-drop {
+  @apply ring-2 ring-violet-400 bg-violet-50/50;
+}
+
+.modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+.priority-high { @apply border-l-4 border-l-red-400; }
+.priority-medium { @apply border-l-4 border-l-amber-400; }
+.priority-low { @apply border-l-4 border-l-emerald-400; }
+
+.drag-over { @apply ring-2 ring-violet-400 ring-offset-2; }
+.dragging { @apply opacity-50 scale-[0.98]; }
+
+/* Hide scrollbar for view tabs */
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Kanban column drop highlight */
+.kanban-drop-active { @apply ring-2 ring-offset-2; }
+
+/* Gantt chart scrollbar */
+.gantt-scroll::-webkit-scrollbar { height: 6px; }
+.gantt-scroll::-webkit-scrollbar-track { background: transparent; }
+.gantt-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+/* Checkbox styling */
+input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: #fff;
+  border: 2px solid #cbd5e1;
+  border-radius: 4px;
+  display: grid;
+  place-content: center;
+}
+input[type="checkbox"]::before {
+  content: "";
+  width: 0.6em;
+  height: 0.6em;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  transform: scale(0);
+  transform-origin: bottom left;
+  transition: 120ms transform ease-in-out;
+  background-color: #fff;
+}
+input[type="checkbox"]:checked {
+  background-color: #8b5cf6;
+  border-color: #8b5cf6;
+}
+input[type="checkbox"]:checked::before {
+  transform: scale(1);
+}
